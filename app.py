@@ -56,3 +56,51 @@ G = nx.Graph()
 
 G.add_nodes_from(nodes)
 G.add_edges_from(edges)
+
+total_students = G.number_of_nodes()
+total_friendships = G.number_of_edges()
+
+st.header("Network Overview")
+col1, col2 = st.columns(2)
+col1.metric("Total Students", total_students)
+col2.metric("Total Friendships", total_friendships)
+st.divider()
+
+edges_df = pd.DataFrame(
+    edges,
+    columns=["Student 1", "Student 2"]
+)
+
+with st.expander("View Friendship Dataset"):
+    st.dataframe(
+        edges_df,
+        hide_index = True
+    )
+
+# -----------------------------------
+# Network Visualization
+# -----------------------------------
+st.header("1. Friendship Network Visualization")
+st.write("""
+Each node represents a student, while each edge
+represents a friendship between two students.
+""")
+pos = nx.spring_layout(G)
+
+fig, ax = plt.subplots(figsize=(10, 7))
+nx.draw(
+    G,
+    pos,
+    ax = ax,
+    with_labels = True,
+    node_color = "lightblue",
+    node_size = 2000,
+    edge_color = "gray",
+    font_size = 10,
+    font_weight = "bold",
+    width = 1.5
+)
+
+ax.set_title("College Class Friendship Network")
+st.pyplot(fig)
+plt.close(fig)
