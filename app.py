@@ -3,6 +3,8 @@ import networkx as nx
 import matplotlib.pyplot as plt
 import pandas as pd
 
+from matplotlib.patches import Patch
+
 st.set_page_config(
     page_title="Friendship Network Analysis",
     layout="wide"
@@ -85,14 +87,32 @@ st.write("""
 Each node represents a student, while each edge
 represents a friendship between two students.
 """)
-pos = nx.spring_layout(G)
 
-fig, ax = plt.subplots(figsize=(10, 7))
+st.sidebar.header("Network Settings")
+layout_option = st.sidebar.selectbox(
+    "Select Graph Layout",
+    [
+        "Spring",
+        "Circular",
+    ]
+)
+
+if layout_option == "Spring":
+    pos = nx.spring_layout(G)
+else:
+    pos = nx.shell_layout(G)
+    
+show_labels = st.sidebar.checkbox(
+    "Show Student Names",
+    value = True
+)
+
+fig, ax = plt.subplots(figsize = (10, 7))
 nx.draw(
     G,
     pos,
     ax = ax,
-    with_labels = True,
+    with_labels = show_labels,
     node_color = "lightblue",
     node_size = 2000,
     edge_color = "gray",
