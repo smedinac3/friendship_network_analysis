@@ -161,3 +161,60 @@ st.write(
     "**Least connected:**",
     ", ".join(least_connected)
 )
+
+st.subheader("Most Connected Students in the Network")
+
+degree_node_colors = [
+    "orange" if degrees[node] == max_degree
+    else "lightblue"
+    for node in G.nodes()
+]
+
+degree_node_sizes = [
+        node_size * (degrees[node] / average_degree)
+        for node in G.nodes()
+    ]
+
+fig, ax = plt.subplots(figsize = (10, 7))
+nx.draw(
+    G,
+    pos,
+    ax = ax,
+    with_labels = show_labels,
+    node_color = degree_node_colors,
+    node_size = degree_node_size,
+    edge_color = "gray",
+    font_size = 10,
+    font_weight = "bold",
+    width = 1.5
+)
+
+ax.set_title("Friendship Network by Degree")
+
+legend_elements = [
+    Patch(
+        color = "orange",
+        label = "Highest Degree"
+    ),
+    Patch(
+        color = "lightblue",
+        label = "Other Students"
+    )
+]
+ax.legend(
+    handles = legend_elements,
+    loc = "upper right"
+)
+st.pyplot(fig)
+plt.close(fig)
+
+st.subheader("Degree Analysis Findings")
+st.markdown("""
+- Bob, Charlie, Diana, and Eve are the most
+  connected students, each having four direct
+  friendships.
+  
+- Frank and Hannah have the fewest direct
+  friendships, with two connections each.
+""")
+st.divider()
