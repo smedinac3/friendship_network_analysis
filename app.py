@@ -171,7 +171,7 @@ degree_node_colors = [
 ]
 
 degree_node_sizes = [
-        node_size * (degrees[node] / average_degree)
+        2000 * (degrees[node] / average_degree)
         for node in G.nodes()
     ]
 
