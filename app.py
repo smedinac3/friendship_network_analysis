@@ -308,7 +308,7 @@ node_plot = nx.draw_networkx_nodes(
     pos,
     ax = ax,
     node_color = node_values,
-    node_size = node_size,
+    node_size = degree_node_size,
     cmap = plt.cm.YlOrRd,
     vmin = 0,
     vmax = max(node_values)
