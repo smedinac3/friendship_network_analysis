@@ -487,22 +487,6 @@ eigenvector_centrality = nx.eigenvector_centrality(
     max_iter = 1000
 )
 
-centrality_df["Eigenvector Centrality"] = (
-    centrality_df["Student"].map(eigenvector_centrality)
-)
-
-st.subheader("Complete Centrality Analysis")
-st.dataframe(
-    centrality_df.round(4),
-    hide_index = True
-)
-
-st.subheader("Eigenvector Centrality Rankings")
-eigenvector_df = centrality_df.sort_values(
-    "Eigenvector Centrality",
-    ascending=True
-)
-
 max_eigenvector = max(eigenvector_centrality.values())
 
 eigenvector_colors = [
