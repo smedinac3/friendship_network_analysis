@@ -461,3 +461,13 @@ ax.legend(
 plt.tight_layout()
 st.pyplot(fig)
 plt.close(fig)
+
+st.subheader("Community Detection Findings")
+st.markdown("""
+- The greedy modularity algorithm identified
+  three friendship communities.
+
+- Community 1 contains four students, while
+  Communities 2 and 3 contain three students each.
+""")
+st.divider()
