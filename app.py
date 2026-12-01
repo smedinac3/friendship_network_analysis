@@ -404,7 +404,7 @@ nx.draw(
     ax = ax,
     with_labels = show_labels,
     node_color = community_colors,
-    node_size = node_size,
+    node_size = degree_node_size,
     edge_color = "gray",
     font_size = 10,
     font_weight = "bold",
