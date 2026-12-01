@@ -409,7 +409,7 @@ community_colors = [
 community_option = st.selectbox(
     "Highlight Community",
     ["All Friendships Groups"] + [
-        f"Community {i + 1}"
+        f"Group {i + 1}"
         for i in range(len(communities))
     ]
 )
@@ -448,7 +448,7 @@ ax.set_title("Detected Friendship Communities")
 legend_elements = [
     Patch(
         color = palette[i],
-        label = f"Friendships Group {i + 1}"
+        label = f"Friendship Group {i + 1}"
     )
     for i in range(len(communities))
 ]
@@ -467,7 +467,7 @@ st.markdown("""
 - The greedy modularity algorithm identified
   three friendship communities.
 
-- Community 1 contains four students, while
-  Communities 2 and 3 contain three students each.
+- Group 1 contains four students, while
+  Groups 2 and 3 contain three students each.
 """)
 st.divider()
