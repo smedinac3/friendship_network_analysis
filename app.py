@@ -83,9 +83,9 @@ with st.expander("View Friendship Dataset"):
         hide_index = True
     )
 
-# -----------------------------------
+# ===================================
 # Network Visualization
-# -----------------------------------
+# ===================================
 st.header("Friendship Network Visualization")
 st.write("""
 Each node represents a student, while each edge
@@ -129,9 +129,9 @@ ax.set_title("College Class Friendship Network")
 st.pyplot(fig)
 plt.close(fig)
 
-# -----------------------------------
+# ===================================
 # Degree Analysis
-# -----------------------------------
+# ===================================
 st.header("Degree Analysis")
 st.write("""
 Degree analysis measures the number of direct
@@ -157,14 +157,6 @@ col1, col2, col3 = st.columns(3)
 col1.metric("Highest Degree", max_degree)
 col2.metric("Lowest Degree", min_degree)
 col3.metric("Most Connected Students", len(most_connected))
-st.write(
-    "**Most connected:**",
-    ", ".join(most_connected)
-)
-st.write(
-    "**Least connected:**",
-    ", ".join(least_connected)
-)
 
 st.subheader("Most Connected Students in the Network")
 
@@ -220,5 +212,163 @@ st.markdown("""
   
 - Frank and Hannah have the fewest direct
   friendships, with two connections each.
+""")
+st.divider()
+
+# ===================================
+# Centrality Measures
+# ===================================
+st.header("Centrality Measures")
+st.write("""
+Centrality meassures identifies and analysis students who
+occupy important positions within the network,
+including those who connect different groups
+and those who can efficiently reach others.
+""")
+
+betweenness_centrality = nx.betweenness_centrality(G)
+closeness_centrality = nx.closeness_centrality(G)
+
+centrality_df = pd.DataFrame({
+    "Student": list(G.nodes()),
+    "Degree": [
+        degrees[node] for node in G.nodes()
+    ],
+    "Betweenness Centrality": [
+        betweenness_centrality[node] for node in G.nodes()
+    ],
+    "Closeness Centrality": [
+        closeness_centrality[node] for node in G.nodes()
+    ]
+})
+
+st.subheader("Student Centrality Measurements")
+st.dataframe(
+    centrality_df.round(4),
+    hide_index = True
+)
+
+highest_betweenness = max(
+    betweenness_centrality,
+    key = betweenness_centrality.get
+)
+
+highest_closeness = max(
+    closeness_centrality,
+    key = closeness_centrality.get
+)
+
+col1, col2 = st.columns(2)
+col1.metric(
+    "Highest Betweenness Centrality",
+    highest_betweenness
+)
+col1.caption(
+    f"Score: {betweenness_centrality[highest_betweenness]:.4f}"
+)
+
+col2.metric(
+    "Highest Closeness Centrality",
+    highest_closeness
+)
+col2.caption(
+    f"Score: {closeness_centrality[highest_closeness]:.4f}"
+)
+
+betweenness_colors = [
+    "orange" if score == max(betweenness_centrality.values())
+    else "steelblue"
+    for score in betweenness_df["Betweenness Centrality"]
+]
+
+closeness_colors = [
+    "orange" if score == max(closeness_centrality.values())
+    else "seagreen"
+    for score in closeness_df["Closeness Centrality"]
+]
+
+st.subheader("Interactive Centrality Network")
+centrality_option = st.selectbox(
+    "Select Centrality Measurement",
+    [
+        "Betweenness Centrality",
+        "Closeness Centrality"
+    ]
+)
+
+if centrality_option == "Betweenness Centrality":
+    selected_centrality = betweenness_centrality
+elif centrality_option == "Closeness Centrality":
+    selected_centrality = closeness_centrality
+
+node_values = [
+    selected_centrality[node]
+    for node in G.nodes()
+]
+
+fig, ax = plt.subplots(figsize = (10, 7))
+nx.draw_networkx_edges(
+    G,
+    pos,
+    ax=ax,
+    edge_color="gray",
+    width=1.5
+)
+
+node_plot = nx.draw_networkx_nodes(
+    G,
+    pos,
+    ax = ax,
+    node_color = node_values,
+    node_size = node_size,
+    cmap = plt.cm.YlOrRd,
+    vmin = 0,
+    vmax = max(node_values)
+)
+
+nx.draw_networkx_labels(
+        G,
+        pos,
+        ax = ax,
+        font_size = 10,
+        font_weight = "bold"
+    )
+
+fig.colorbar(
+    node_plot,
+    ax = ax,
+    label = centrality_option,
+    shrink = 0.75
+)
+
+ax.set_title(
+    f"Friendship Network by {centrality_option}"
+)
+ax.set_axis_off()
+
+plt.tight_layout()
+st.pyplot(fig)
+plt.close(fig)
+
+st.subheader("Centrality Analysis Findings")
+st.markdown("""
+- Bob has the highest betweenness centrality
+  of 0.2500, indicating that he frequently
+  appears along shortest paths between
+  other students.
+
+- Bob also has the highest closeness centrality
+  of 0.6429, indicating that he can efficiently
+  reach other students within the network.
+
+- Ian has the second-highest betweenness
+  centrality of 0.1759 despite having only
+  three direct friendships.
+
+- Diana and Ian share the second-highest
+  closeness centrality of 0.6000.
+
+- Hannah has the lowest betweenness and
+  closeness centrality scores.
 """)
 st.divider()
