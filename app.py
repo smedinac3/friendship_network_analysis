@@ -378,6 +378,15 @@ within the friendship network.
 
 communities = list(greedy_modularity_communities(G))
 
+col1, col2, col3 = st.columns(3)
+col1.metric(
+    "Detected Communities",
+    len(communities)
+)
+col2.metric(
+    "Largest Community",
+    max(len(c) for c in communities)
+)
 
 node_to_comm = {}
 for i, community in enumerate(communities, 1):
@@ -396,6 +405,30 @@ community_colors = [
     palette[node_to_comm[node] - 1]
     for node in G.nodes()
 ]
+
+community_option = st.selectbox(
+    "Highlight Community",
+    ["All Communities"] + [
+        f"Community {i + 1}"
+        for i in range(len(communities))
+    ]
+)
+
+if community_option == "All Communities":
+    community_colors = [
+        palette[node_to_comm[node] - 1]
+        for node in G.nodes()
+    ]
+else:
+    selected_community = int(
+        community_option.split()[-1]
+    )
+    community_colors = [
+        palette[node_to_comm[node] - 1]
+        if node_to_comm[node] == selected_community
+        else "lightgray"
+        for node in G.nodes()
+    ]
 
 fig, ax = plt.subplots(figsize = (10, 7))
 nx.draw(
