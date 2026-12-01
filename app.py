@@ -492,10 +492,15 @@ centrality_df["Eigenvector Centrality"] = (
 )
 
 st.subheader("Complete Centrality Analysis")
-
 st.dataframe(
     centrality_df.round(4),
-    hide_index=True
+    hide_index = True
+)
+
+st.subheader("Eigenvector Centrality Rankings")
+eigenvector_df = centrality_df.sort_values(
+    "Eigenvector Centrality",
+    ascending = True
 )
 
 max_eigenvector = max(eigenvector_centrality.values())
