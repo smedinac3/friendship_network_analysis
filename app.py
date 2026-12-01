@@ -24,3 +24,35 @@ st.markdown("""
 - Detect friendship communities.
 - Identify influential individuals.
 """)
+
+# -----------------------------------
+# Dataset Preparation
+# -----------------------------------
+nodes = [
+    "Alice", "Bob", "Charlie", "Diana", "Eve",
+    "Frank", "Grace", "Hannah", "Ian", "Jack"
+]
+
+edges = [
+    ("Alice", "Bob"),
+    ("Alice", "Charlie"),
+    ("Bob", "Charlie"),
+    ("Charlie", "Diana"),
+    ("Diana", "Eve"),
+    ("Bob", "Diana"),
+    ("Frank", "Eve"),
+    ("Eve", "Ian"),
+    ("Diana", "Ian"),
+    ("Ian", "Grace"),
+    ("Grace", "Hannah"),
+    ("Hannah", "Jack"),
+    ("Grace", "Jack"),
+    ("Charlie", "Frank"),
+    ("Alice", "Eve"),
+    ("Bob", "Jack")
+]
+
+G = nx.Graph()
+
+G.add_nodes_from(nodes)
+G.add_edges_from(edges)
