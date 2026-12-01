@@ -471,3 +471,48 @@ st.markdown("""
   Groups 2 and 3 contain three students each.
 """)
 st.divider()
+
+# ===================================
+# Influence
+# ===================================
+st.header("Influence")
+st.write("""
+In influence we identify students who
+are best positioned to spread information
+throughout the friendship network.
+""")
+
+eigenvector_centrality = nx.eigenvector_centrality(
+    G,
+    max_iter = 1000
+)
+
+st.subheader("Eigenvector Centrality Rankings")
+eigenvector_df = centrality_df.sort_values(
+    "Eigenvector Centrality",
+    ascending=True
+)
+
+max_eigenvector = max(eigenvector_centrality.values())
+
+eigenvector_colors = [
+    "orange" if score == max_eigenvector
+    else "steelblue"
+    for score in eigenvector_df["Eigenvector Centrality"]
+]
+
+fig, ax = plt.subplots(figsize = (10, 5))
+bars = ax.barh(
+    eigenvector_df["Student"],
+    eigenvector_df["Eigenvector Centrality"],
+    color=eigenvector_colors
+)
+
+ax.bar_label(bars, fmt = "%.4f", padding = 3)
+ax.set_title("Eigenvector Centrality by Student")
+ax.set_xlabel("Centrality Score")
+ax.set_xlim(0, 0.5)
+
+plt.tight_layout()
+st.pyplot(fig)
+plt.close(fig)
