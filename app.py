@@ -341,7 +341,7 @@ plt.close(fig)
 st.subheader("Centrality Analysis Findings")
 st.markdown("""
 - Bob has the highest betweenness centrality
-  of 0.2500, indicating that he frequently
+  of 0.25, indicating that he frequently
   appears along shortest paths between
   other students.
 
@@ -354,7 +354,7 @@ st.markdown("""
   three direct friendships.
 
 - Diana and Ian share the second-highest
-  closeness centrality of 0.6000.
+  closeness centrality of 0.6.
 
 - Hannah has the lowest betweenness and
   closeness centrality scores.
