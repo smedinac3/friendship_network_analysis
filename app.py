@@ -80,7 +80,7 @@ with st.expander("View Friendship Dataset"):
 # -----------------------------------
 # Network Visualization
 # -----------------------------------
-st.header("1. Friendship Network Visualization")
+st.header("Friendship Network Visualization")
 st.write("""
 Each node represents a student, while each edge
 represents a friendship between two students.
@@ -104,3 +104,40 @@ nx.draw(
 ax.set_title("College Class Friendship Network")
 st.pyplot(fig)
 plt.close(fig)
+
+# -----------------------------------
+# Degree Analysis
+# -----------------------------------
+st.header("Degree Analysis")
+st.write("""
+Degree analysis measures the number of direct
+friendships each student has within the network.
+""")
+
+degrees = dict(G.degree())
+
+max_degree = max(degrees.values())
+min_degree = min(degrees.values())
+
+most_connected = [
+    node for node, degree in degrees.items()
+    if degree == max_degree
+]
+
+least_connected = [
+    node for node, degree in degrees.items()
+    if degree == min_degree
+]
+
+col1, col2, col3 = st.columns(3)
+col1.metric("Highest Degree", max_degree)
+col2.metric("Lowest Degree", min_degree)
+col3.metric("Most Connected Students", len(most_connected))
+st.write(
+    "**Most connected:**",
+    ", ".join(most_connected)
+)
+st.write(
+    "**Least connected:**",
+    ", ".join(least_connected)
+)
