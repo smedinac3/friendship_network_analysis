@@ -368,7 +368,7 @@ st.divider()
 # ===================================
 # Community Detection
 # ===================================
-st.header("4. Community Detection")
+st.header("Community Detection")
 
 st.write("""
 In community detection we identify groups of students
@@ -380,11 +380,11 @@ communities = list(greedy_modularity_communities(G))
 
 col1, col2, col3 = st.columns(3)
 col1.metric(
-    "Detected Communities",
+    "Detected Friendship Groups",
     len(communities)
 )
 col2.metric(
-    "Largest Community",
+    "Largest Friendship Group",
     max(len(c) for c in communities)
 )
 
@@ -393,7 +393,7 @@ for i, community in enumerate(communities, 1):
     for node in community:
         node_to_comm[node] = i
 
-st.subheader("Friendship Community Network")
+st.subheader("Friendship Network")
 
 palette = [
     "steelblue",
@@ -408,13 +408,13 @@ community_colors = [
 
 community_option = st.selectbox(
     "Highlight Community",
-    ["All Communities"] + [
+    ["All Friendships Groups"] + [
         f"Community {i + 1}"
         for i in range(len(communities))
     ]
 )
 
-if community_option == "All Communities":
+if community_option == "All Friendships Groups":
     community_colors = [
         palette[node_to_comm[node] - 1]
         for node in G.nodes()
@@ -448,7 +448,7 @@ ax.set_title("Detected Friendship Communities")
 legend_elements = [
     Patch(
         color = palette[i],
-        label = f"Community {i + 1}"
+        label = f"Friendships Group {i + 1}"
     )
     for i in range(len(communities))
 ]
