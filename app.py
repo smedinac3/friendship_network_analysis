@@ -4,6 +4,10 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 from matplotlib.patches import Patch
+from networkx.algorithms.community import (
+    greedy_modularity_communities,
+    modularity
+)
 
 st.set_page_config(
     page_title="Friendship Network Analysis",
@@ -360,3 +364,67 @@ st.markdown("""
   closeness centrality scores.
 """)
 st.divider()
+
+# ===================================
+# Community Detection
+# ===================================
+st.header("4. Community Detection")
+
+st.write("""
+In community detection we identify groups of students
+who are more strongly connected to one another
+within the friendship network.
+""")
+
+communities = list(greedy_modularity_communities(G))
+
+
+node_to_comm = {}
+for i, community in enumerate(communities, 1):
+    for node in community:
+        node_to_comm[node] = i
+
+st.subheader("Friendship Community Network")
+
+palette = [
+    "steelblue",
+    "seagreen",
+    "orange"
+]
+
+community_colors = [
+    palette[node_to_comm[node] - 1]
+    for node in G.nodes()
+]
+
+fig, ax = plt.subplots(figsize = (10, 7))
+nx.draw(
+    G,
+    pos,
+    ax = ax,
+    with_labels = show_labels,
+    node_color = community_colors,
+    node_size = node_size,
+    edge_color = "gray",
+    font_size = 10,
+    font_weight = "bold",
+    width = 1.5
+)
+
+ax.set_title("Detected Friendship Communities")
+legend_elements = [
+    Patch(
+        color = palette[i],
+        label = f"Community {i + 1}"
+    )
+    for i in range(len(communities))
+]
+
+ax.legend(
+    handles = legend_elements,
+    loc = "upper right"
+)
+
+plt.tight_layout()
+st.pyplot(fig)
+plt.close(fig)
