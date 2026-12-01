@@ -98,9 +98,9 @@ layout_option = st.sidebar.selectbox(
 )
 
 if layout_option == "Spring":
-    pos = nx.spring_layout(G)
-else:
-    pos = nx.shell_layout(G)
+    pos = nx.spring_layout(G, seed = 3)
+elif layout_option == "Circular":
+    pos = nx.circular_layout(G)
     
 show_labels = st.sidebar.checkbox(
     "Show Student Names",
