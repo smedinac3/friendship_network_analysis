@@ -275,18 +275,6 @@ col2.caption(
     f"Score: {closeness_centrality[highest_closeness]:.4f}"
 )
 
-betweenness_colors = [
-    "orange" if score == max(betweenness_centrality.values())
-    else "steelblue"
-    for score in betweenness_df["Betweenness Centrality"]
-]
-
-closeness_colors = [
-    "orange" if score == max(closeness_centrality.values())
-    else "seagreen"
-    for score in closeness_df["Closeness Centrality"]
-]
-
 st.subheader("Interactive Centrality Network")
 centrality_option = st.selectbox(
     "Select Centrality Measurement",
