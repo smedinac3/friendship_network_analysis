@@ -61,11 +61,15 @@ G.add_edges_from(edges)
 
 total_students = G.number_of_nodes()
 total_friendships = G.number_of_edges()
+average_degree = (
+    sum(dict(G.degree()).values()) / total_students
+)
 
 st.header("Network Overview")
-col1, col2 = st.columns(2)
+col1, col2, col3 = st.columns(3)
 col1.metric("Total Students", total_students)
 col2.metric("Total Friendships", total_friendships)
+col3.metric("Average Degree", f"{average_degree:.1f}")
 st.divider()
 
 edges_df = pd.DataFrame(
