@@ -526,3 +526,27 @@ ax.set_xlim(0, 0.5)
 plt.tight_layout()
 st.pyplot(fig)
 plt.close(fig)
+
+most_influential = max(
+    closeness_centrality,
+    key=closeness_centrality.get
+)
+
+highest_eigenvector = max(
+    eigenvector_centrality,
+    key=eigenvector_centrality.get
+)
+
+col1, col2, col3 = st.columns(3)
+col1.metric(
+    "Most Influential Student",
+    most_influential
+)
+col2.metric(
+    "Closeness Centrality",
+    f"{closeness_centrality[most_influential]:.4f}"
+)
+col3.metric(
+    "Highest Eigenvector Centrality",
+    highest_eigenvector
+)
