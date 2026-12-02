@@ -76,16 +76,24 @@ col2.metric("Total Friendships", total_friendships)
 col3.metric("Average Degree", f"{average_degree:.1f}")
 st.divider()
 
-edges_df = pd.DataFrame(
-    edges,
-    columns=["Student 1", "Student 2"]
-)
+st.subheader("Student Friendship Directory")
+friendship_df = pd.DataFrame({
+    "Student": list(G.nodes()),
+    "Friends": [
+        ", ".join(sorted(G.neighbors(node)))
+        for node in G.nodes()
+    ],
+    "Total Friends": [
+        G.degree(node)
+        for node in G.nodes()
+    ]
+})
 
-with st.expander("View Friendship Dataset"):
-    st.dataframe(
-        edges_df,
-        hide_index = True
-    )
+st.dataframe(
+    friendship_df,
+    hide_index = True,
+    use_container_width = True
+)
 
 # ===================================
 # Network Visualization
