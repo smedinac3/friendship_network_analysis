@@ -482,71 +482,96 @@ are best positioned to spread information
 throughout the friendship network.
 """)
 
-eigenvector_centrality = nx.eigenvector_centrality(
-    G,
-    max_iter = 1000
-)
-
-centrality_df["Eigenvector Centrality"] = (
-    centrality_df["Student"].map(eigenvector_centrality)
-)
-
-st.subheader("Complete Centrality Analysis")
-st.dataframe(
-    centrality_df.round(4),
-    hide_index = True
-)
-
-st.subheader("Eigenvector Centrality Rankings")
-eigenvector_df = centrality_df.sort_values(
-    "Eigenvector Centrality",
-    ascending = True
-)
-
-max_eigenvector = max(eigenvector_centrality.values())
-
-eigenvector_colors = [
-    "orange" if score == max_eigenvector
-    else "steelblue"
-    for score in eigenvector_df["Eigenvector Centrality"]
-]
-
-fig, ax = plt.subplots(figsize = (10, 5))
-bars = ax.barh(
-    eigenvector_df["Student"],
-    eigenvector_df["Eigenvector Centrality"],
-    color=eigenvector_colors
-)
-
-ax.bar_label(bars, fmt = "%.4f", padding = 3)
-ax.set_title("Eigenvector Centrality by Student")
-ax.set_xlabel("Centrality Score")
-ax.set_xlim(0, 0.5)
-
-plt.tight_layout()
-st.pyplot(fig)
-plt.close(fig)
-
 most_influential = max(
     closeness_centrality,
-    key=closeness_centrality.get
+    key = closeness_centrality.get
 )
 
-highest_eigenvector = max(
-    eigenvector_centrality,
-    key=eigenvector_centrality.get
-)
-
-col1, col2, col3 = st.columns(3)
+col1, col2, col3, col4 = st.columns(4)
 col1.metric(
     "Most Influential Student",
     most_influential
 )
 col2.metric(
+    "Direct Friendships",
+    degrees[most_influential]
+)
+col3.metric(
+    "Betweenness Centrality",
+    f"{betweenness_centrality[most_influential]:.4f}"
+)
+col4.metric(
     "Closeness Centrality",
     f"{closeness_centrality[most_influential]:.4f}"
 )
-col3.metric(
-    "Highest Eigenvector Centrality",
-    highest_eigenvector
+
+influence_colors = [
+    "red" if node == most_influential
+    else "lightblue"
+    for node in G.nodes()
+]
+
+influence_sizes = [
+    node_size * 1.5 if node == most_influential
+    else node_size
+    for node in G.nodes()
+]
+
+influence_edge_colors = [
+    "red" if most_influential in edge
+    else "lightgray"
+    for edge in G.edges()
+]
+
+influence_edge_widths = [
+    2.5 if most_influential in edge
+    else 1.5
+    for edge in G.edges()
+]
+
+st.subheader("Most Influential Student in the Network")
+fig, ax = plt.subplots(figsize=(10, 7))
+nx.draw(
+    G,
+    pos,
+    ax = ax,
+    with_labels = show_labels,
+    node_color = influence_colors,
+    node_size = influence_sizes,
+    edge_color = influence_edge_colors,
+    width = influence_edge_widths,
+    font_size = 10,
+    font_weight = "bold"
+)
+
+ax.set_title(
+    f"Most Influential Student: {most_influential}"
+)
+
+legend_elements = [
+    Patch(color = "red", label = "Most Influential Student"),
+    Patch(color = "lightblue", label = "Other Students")
+]
+
+ax.legend(
+    handles = legend_elements,
+    loc = "upper right"
+)
+
+plt.tight_layout()
+st.pyplot(fig)
+plt.close(fig)
+
+spread_distances = nx.shortest_path_length(
+    G,
+    source = most_influential
+)
+
+max_rounds = max(spread_distances.values())
+
+spread_round = st.slider(
+    "Information-Spreading Round",
+    min_value = 0,
+    max_value = max_rounds,
+    value = 0
 )
