@@ -564,6 +564,34 @@ plt.tight_layout()
 st.pyplot(fig)
 plt.close(fig)
 
+st.subheader("Why is Bob the Most Influential?")
+st.markdown("""
+Bob is identified as the strongest candidate
+for spreading information because:
+
+- He shares the highest degree of four
+  direct friendships.
+
+- He has the highest betweenness centrality
+  of 0.25.
+
+- He has the highest closeness centrality
+  of 0.6429.
+
+- He has direct friendships with students
+  across all three communities.
+
+- He can reach every student in the network
+  within two friendship connections.
+""")
+
+st.subheader("Information Spread from Bob")
+st.write("""
+Use the slider to explore how information
+could spread from Bob to the remaining
+students in the network.
+""")
+
 spread_distances = nx.shortest_path_length(
     G,
     source = most_influential
@@ -577,3 +605,101 @@ spread_round = st.slider(
     max_value = max_rounds,
     value = 0
 )
+
+informed_students = [
+    node for node, distance in spread_distances.items()
+    if distance <= spread_round
+]
+
+informed_count = len(informed_students)
+reach_percentage = informed_count / total_students
+
+col1, col2, col3 = st.columns(3)
+col1.metric(
+    "Students Informed",
+    f"{informed_count}/{total_students}"
+)
+col2.metric(
+    "Network Reach",
+    f"{reach_percentage:.0%}"
+)
+col3.metric(
+    "Rounds Remaining",
+    max_rounds - spread_round
+)
+st.progress(reach_percentage)
+
+spread_colors = []
+for node in G.nodes():
+    if node == most_influential:
+        spread_colors.append("red")
+    elif node in informed_students:
+        spread_colors.append("seagreen")
+    else:
+        spread_colors.append("lightgray")
+
+fig, ax = plt.subplots(figsize=(10, 7))
+nx.draw(
+    G,
+    pos,
+    ax = ax,
+    with_labels = show_labels,
+    node_color = spread_colors,
+    node_size = influence_sizes,
+    edge_color = "gray",
+    width = 1.5,
+    font_size = 10,
+    font_weight = "bold"
+)
+
+ax.set_title(
+    f"Information Spread from {most_influential}"
+)
+
+legend_elements = [
+    Patch(color = "red", label = "Information Source"),
+    Patch(color = "seagreen", label = "Informed Students"),
+    Patch(color = "lightgray", label = "Uninformed Students")
+]
+
+ax.legend(
+    handles = legend_elements,
+    loc = "upper right"
+)
+
+plt.tight_layout()
+st.pyplot(fig)
+plt.close(fig)
+
+newly_informed = [
+    node for node, distance in spread_distances.items()
+    if distance == spread_round
+]
+
+st.write(
+    "**Newly informed students:**",
+    ", ".join(sorted(newly_informed))
+)
+
+st.subheader("Influence Analysis Findings")
+st.markdown("""
+Bob is identified as the strongest candidate
+for spreading information throughout the
+friendship network.
+
+His high betweenness centrality demonstrates
+his importance as an intermediary, while his
+high closeness centrality indicates that he
+can efficiently reach other students.
+
+The information-spreading simulation shows
+that Bob can reach 50% of the network after
+one round and 100% after two rounds, assuming
+that every informed student shares information
+with their friends during each round.
+
+These findings shows how a student's
+position within a network can influence their
+potential ability to distribute information.
+""")
+st.divider()
