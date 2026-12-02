@@ -115,6 +115,8 @@ show_labels = st.sidebar.checkbox(
     value = True
 )
 
+node_size = 2000
+
 fig, ax = plt.subplots(figsize = (10, 7))
 nx.draw(
     G,
@@ -122,7 +124,7 @@ nx.draw(
     ax = ax,
     with_labels = show_labels,
     node_color = "lightblue",
-    node_size = 2000,
+    node_size = node_size,
     edge_color = "gray",
     font_size = 10,
     font_weight = "bold",
@@ -171,7 +173,7 @@ degree_node_colors = [
 ]
 
 degree_node_size = [
-        2000 * (degrees[node] / average_degree)
+        node_size * (degrees[node] / average_degree)
         for node in G.nodes()
     ]
 
