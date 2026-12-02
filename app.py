@@ -22,15 +22,6 @@ and social network analysis.
 """)
 st.divider()
 
-st.header("Project Objectives")
-st.markdown("""
-- Visualize the friendship network.
-- Identify the most connected individuals.
-- Calculate centrality measures.
-- Detect friendship communities.
-- Identify influential individuals.
-""")
-
 # -----------------------------------
 # Dataset Preparation
 # -----------------------------------
